@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "captionm"
+version = "0.1.0"
+description = "Customizable media captioning engine for images, GIFs, and videos with discord.py support."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.0.0",
+    "av>=12.0.0",
+]
+
+[project.optional-dependencies]
+heif = ["pillow-heif>=0.16.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/captionm"]
